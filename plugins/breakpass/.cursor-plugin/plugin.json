@@ -1,0 +1,20 @@
+{
+  "name": "breakpass",
+  "version": "0.1.0",
+  "description": "Check an MCP server's tools for security problems on your own machine, then fix what it finds. Includes a 25-check MCP security checklist.",
+  "author": {
+    "name": "Breakpass"
+  },
+  "homepage": "https://breakpass.dev",
+  "repository": "https://github.com/breakpass/breakpass-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "security",
+    "mcp-security",
+    "ai-agents",
+    "prompt-injection",
+    "tool-poisoning"
+  ],
+  "logo": "assets/logo.png"
+}

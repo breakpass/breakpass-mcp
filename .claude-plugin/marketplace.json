@@ -1,0 +1,15 @@
+{
+  "name": "breakpass",
+  "description": "Security checks for MCP servers, from Breakpass",
+  "owner": {
+    "name": "Breakpass"
+  },
+  "plugins": [
+    {
+      "name": "breakpass",
+      "source": "./plugins/breakpass",
+      "description": "Check an MCP server's tools for security problems on your own machine, then fix what it finds. Includes a 25-check MCP security checklist.",
+      "category": "security"
+    }
+  ]
+}

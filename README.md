@@ -6,7 +6,13 @@ It finds tools that delete, send or pay with nobody asked, tools that can call a
 
 ## Set it up
 
-**Claude Code**
+**Claude Code**, as a plugin. You get the server and a skill that checks the tools, looks at the code behind each finding and helps fix it:
+
+```bash
+claude plugin install breakpass --marketplace breakpass/breakpass-mcp
+```
+
+Or only the server:
 
 ```bash
 claude mcp add breakpass -- npx -y @breakpass/mcp
@@ -18,7 +24,14 @@ claude mcp add breakpass -- npx -y @breakpass/mcp
 { "mcpServers": { "breakpass": { "command": "npx", "args": ["-y", "@breakpass/mcp"] } } }
 ```
 
-**Codex**
+**Codex**, as a plugin:
+
+```bash
+codex plugin marketplace add breakpass/breakpass-mcp
+codex plugin add breakpass@breakpass
+```
+
+Or only the server:
 
 ```bash
 codex mcp add breakpass -- npx -y @breakpass/mcp
@@ -26,7 +39,7 @@ codex mcp add breakpass -- npx -y @breakpass/mcp
 
 You need Node.js 20 or later. On Windows, if your client can't start `npx`, use `cmd` as the command and put `/c`, `npx` first in the arguments.
 
-These commands run the newest version. To stay on one version, which is what [check 21](https://github.com/breakpass/mcp-security-checklist-2027#21-a-package-you-installed-turns-malicious) in our checklist advises, write it out: `@breakpass/mcp@0.1.0`.
+The plugins run one exact version. The other commands run the newest one. To pin those too, which is what [check 21](https://github.com/breakpass/mcp-security-checklist-2027#21-a-package-you-installed-turns-malicious) in our checklist advises, write it out: `@breakpass/mcp@0.1.0`.
 
 ## Try it
 
@@ -69,7 +82,7 @@ It reads definitions, not code. It looks for hidden instructions in each tool's 
 
 ## More
 
-- [MCP tool checker](https://breakpass.dev/tools/mcp-tool-checker/), the same check in your browser
+- [Free check](https://breakpass.dev/#free-check), the same check in your browser
 - [What 33,724 public MCP servers let an agent do](https://breakpass.dev/reports/mcp-tool-definitions-2026-12/), our December 2026 report
 - [breakpass.dev](https://breakpass.dev)
 
@@ -83,7 +96,7 @@ bun run typecheck
 bun run test
 ```
 
-`bun run checklist` copies the latest checklist into `src/checklist.ts`. `src/rules.ts` is the same file breakpass.dev uses, so please suggest rule changes in an issue.
+`bun run checklist` copies the latest checklist into `src/checklist.ts`. `src/rules.ts` is the same file breakpass.dev uses, so please suggest rule changes in an issue. The plugin for Claude Code, Codex and Cursor is in `plugins/breakpass`.
 
 Found a security problem in this server? See [breakpass.dev/.well-known/security.txt](https://breakpass.dev/.well-known/security.txt).
 

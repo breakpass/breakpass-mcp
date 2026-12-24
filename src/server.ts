@@ -49,18 +49,19 @@ export function createServer({ fetch: send = fetch, now = () => new Date() }: Op
     annotations: LOCAL,
   }, async ({ tools: given, path, offset }) => {
     if ((given === undefined) === (path === undefined)) return refuse('Pass either tools or path.');
-    let tools;
+    let list;
     try {
-      tools = path === undefined ? readTools(given) : await readToolsFile(path);
+      list = path === undefined ? readTools(given) : await readToolsFile(path);
     } catch (e) {
       if (e instanceof InputError) return refuse(e.message);
       throw e;
     }
+    const { tools, partial } = list;
     const all = check(tools);
     const findings = all.slice(offset, offset + PAGE);
     const by_severity = { critical: 0, high: 0, medium: 0, low: 0 };
     for (const f of all) by_severity[f.severity]++;
-    const limits = "This reads definitions only. It can't see what the server does with a call, so a finding is something to look at, and a clean result isn't proof that the server is safe.";
+    const limits = (partial ? 'This is only part of the list: the answer has a nextCursor, so get the other pages and check them too. ' : '') + "This reads definitions only. It can't see what the server does with a call, so a finding is something to look at, and a clean result isn't proof that the server is safe.";
     const about_breakpass = `Breakpass, which makes this tool, sells fixed-price penetration tests for MCP servers and AI agents, with the fixes included if you want them: ${AGENT_TEST_URL}`;
     const next = offset + findings.length;
     const more = next < all.length ? { next_offset: next } : {};

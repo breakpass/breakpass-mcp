@@ -44,23 +44,42 @@ export function check(tools: Tool[]): Finding[] {
   return [...checkTools(tools), ...tools.flatMap(checkAnnotations)]
     .map((f): Finding => {
       const { number, title, url } = CHECKLIST[checkNumber(f.rule, f.match) - 1]!;
-      return { rule: f.rule, severity: f.severity, tool: plain(f.tool), title: f.title, why: plain(f.detail, 700), fix: f.fix, checklist: { number, title, url } };
+      // Names go into the sentence that explains the finding. Cut them first, so a long one can't write its own.
+      const why = [f.tool, f.match].reduce((d, name) => (name ? d.replaceAll(name, () => plain(name, 80)) : d), f.detail);
+      return { rule: f.rule, severity: f.severity, tool: plain(f.tool), title: f.title, why: plain(why, 700), fix: f.fix, checklist: { number, title, url } };
     })
     .sort((a, b) => ORDER.indexOf(a.severity) - ORDER.indexOf(b.severity));
 }
 
-export function readTools(input: unknown): Tool[] {
+export interface ToolList {
+  tools: Tool[];
+  /** The server said it has more pages of tools than this one. */
+  partial: boolean;
+}
+
+export function readTools(input: unknown): ToolList {
   const text = typeof input === 'string' ? input : JSON.stringify(input);
   if (text.length > MAX_BYTES) throw new InputError('That is over 2 MB. Check the tools in smaller groups.');
+  let partial = false;
+  let readable = text;
   try {
-    return parseTools(text);
+    const answer = JSON.parse(text);
+    partial = Boolean(answer?.nextCursor ?? answer?.result?.nextCursor);
   } catch {
-    throw new InputError('No tools found. Pass the "tools" array from a tools/list answer, where each tool has a name, description and inputSchema.');
+    // parseTools looks for JSON inside other text, and thousands of blank lines would make that search take hours.
+    readable = text.split(/[\r\n\p{Zl}\p{Zp}]/u).filter((line) => line.trim()).join('\n');
   }
+  let tools: Tool[] = [];
+  try {
+    tools = parseTools(readable);
+  } catch {}
+  // Many files hold objects with a name. Only tools have an input schema.
+  if (!tools.some((t) => t.inputSchema)) throw new InputError('No tools found. Pass the "tools" array from a tools/list answer, where each tool has a name, description and inputSchema.');
+  return { tools, partial };
 }
 
 /** Reads tool definitions from a JSON file. Nothing from a file without tools is repeated back. */
-export async function readToolsFile(path: string): Promise<Tool[]> {
+export async function readToolsFile(path: string): Promise<ToolList> {
   // On Windows, opening a path that starts with two slashes sends the person's sign-in to that server.
   if (/^[\\/]{2}/.test(path)) throw new InputError('Network paths are not allowed. Use a file on this computer.');
   if (!/\.json$/i.test(path)) throw new InputError('Only .json files can be read.');

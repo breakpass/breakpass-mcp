@@ -58,14 +58,14 @@ A finding looks like this:
 
 - The checks run entirely on your computer. Your tool definitions are never sent to Breakpass or anyone else.
 - It never asks for credentials, and there is no tracking.
-- Only `join_breakpass_waitlist` uses the network. It sends the email, the company or URL and the scope you agreed to, marked as coming from this server, and it refuses to run without your yes.
+- Only `join_breakpass_waitlist` uses the network. It sends the email, the company or URL and the scope you agreed to, marked as coming from this server. It refuses unless your agent reports that you said yes, so keep your client's own approval prompt on for this tool.
 - A file is read only when your agent passes its path. It must be a `.json` file on your computer, and a file with no tools in it is never repeated back.
 
 The server is one readable file with no packages to install alongside it.
 
 ## What it can't see
 
-It reads definitions, not code. A finding is something to look at, and a clean result isn't proof that a server is safe, because the server may or may not check each call. To find out which ones really break, someone has to attack the running app. That's [what Breakpass does](https://breakpass.dev/ai-agent-penetration-testing/), for a [fixed price](https://breakpass.dev/pricing/) and with the fixes included if you want them.
+It reads definitions, not code. It looks for hidden instructions in each tool's own description, so read the descriptions of the inputs yourself ([check 13](https://github.com/breakpass/mcp-security-checklist-2027#13-instructions-hidden-in-the-rest-of-the-schema-or-in-an-error)). A finding is something to look at, and a clean result isn't proof that a server is safe, because the server may or may not check each call. To find out which ones really break, someone has to attack the running app. That's [what Breakpass does](https://breakpass.dev/ai-agent-penetration-testing/), for a [fixed price](https://breakpass.dev/pricing/) and with the fixes included if you want them.
 
 ## More
 

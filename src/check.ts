@@ -60,13 +60,16 @@ export interface ToolList {
 export function readTools(input: unknown): ToolList {
   const text = typeof input === 'string' ? input : JSON.stringify(input);
   if (text.length > MAX_BYTES) throw new InputError('That is over 2 MB. Check the tools in smaller groups.');
-  let partial = false;
-  let readable = text;
+  let partial: boolean;
+  let readable: string;
+  // When parseTools finds no tools it looks for JSON inside other text, and thousands of blank lines would make that
+  // search take hours. So it never gets any.
   try {
     const answer = JSON.parse(text);
-    partial = Boolean(answer?.nextCursor ?? answer?.result?.nextCursor);
+    partial = [answer?.nextCursor, answer?.result?.nextCursor].some((c) => c !== undefined && c !== null);
+    readable = JSON.stringify(answer).replace(/[\p{Zl}\p{Zp}]/gu, ' ');
   } catch {
-    // parseTools looks for JSON inside other text, and thousands of blank lines would make that search take hours.
+    partial = /"nextCursor"\s*:\s*"/.test(text);
     readable = text.split(/[\r\n\p{Zl}\p{Zp}]/u).filter((line) => line.trim()).join('\n');
   }
   let tools: Tool[] = [];

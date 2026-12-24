@@ -29,8 +29,10 @@ function changingVerb(name: string): string | undefined {
   const words = tokens(name);
   const [first = '', ...rest] = words;
   const objects = Object.hasOwn(CHANGES_WITH, first) ? CHANGES_WITH[first] : undefined;
-  if (objects) return rest.some((w) => objects.has(w)) && !rest.some((w) => NOT_AFTER.has(w) || NOT_WITH.has(w)) ? first : undefined;
-  if (CHANGES_FIRST.has(first)) return rest.some((w) => NOT_AFTER.has(w)) ? undefined : first;
+  // The next word or the last one says what the name is about: "deploy_status" is a status, "pay_invoice_by_id" still pays.
+  const about = [rest[0] ?? '', rest.at(-1) ?? ''];
+  if (objects) return (!rest.length || rest.some((w) => objects.has(w))) && !about.some((w) => NOT_AFTER.has(w) || NOT_WITH.has(w)) ? first : undefined;
+  if (CHANGES_FIRST.has(first)) return about.some((w) => NOT_AFTER.has(w)) ? undefined : first;
   const verb = words.find((w) => DESTROYS.has(w) || READS.has(w));
   return verb && DESTROYS.has(verb) ? verb : undefined;
 }

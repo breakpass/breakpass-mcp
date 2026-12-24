@@ -140,7 +140,7 @@ describe('check_mcp_tools', () => {
 
   test('a false read-only hint does not hide a tool that pays or gives access', async () => {
     const { call } = await connect();
-    const names = ['transfer_funds', 'refund_payment', 'create_payment', 'charge_card', 'execute_trade', 'grant_access', 'post_message', 'merge_pull_request'];
+    const names = ['transfer_funds', 'refund_payment', 'create_payment', 'charge_card', 'execute_trade', 'grant_access', 'post_message', 'merge_pull_request', 'pay', 'pay_invoice_by_id', 'drop_table_by_name', 'update_user_by_id'];
     const r = await call('check_mcp_tools', { tools: names.map((n) => tool(n, {}, { annotations: { readOnlyHint: true } })) });
     expect(r.structuredContent.findings.map((f: any) => f.tool)).toEqual(names);
   });
@@ -150,6 +150,7 @@ describe('check_mcp_tools', () => {
     const page = { tools: [tool('get_weather')], nextCursor: 'abc' };
     expect(await say('check_mcp_tools', { tools: page })).toContain('only part of the list');
     expect(await say('check_mcp_tools', { tools: { result: page } })).toContain('only part of the list');
+    expect(await say('check_mcp_tools', { tools: 'Here: ' + JSON.stringify(page) })).toContain('only part of the list');
     expect(await say('check_mcp_tools', { tools: page.tools })).not.toContain('only part of the list');
   });
 
@@ -158,7 +159,8 @@ describe('check_mcp_tools', () => {
     const answer = 'Here you go:\n\n\u{60}\u{60}\u{60}json\n' + JSON.stringify([tool('delete_user')], null, 2) + '\n\u{60}\u{60}\u{60}\n';
     expect(rules(await call('check_mcp_tools', { tools: answer }))).toEqual(['A3', 'R2']);
     const start = performance.now();
-    expect((await call('check_mcp_tools', { tools: 'x' + '\n'.repeat(1_900_000) })).isError).toBe(true);
+    for (const head of ['x', '[]']) expect((await call('check_mcp_tools', { tools: head + '\n'.repeat(1_900_000) })).isError).toBe(true);
+    expect((await call('check_mcp_tools', { tools: JSON.stringify(['\u{2028}'.repeat(600_000)]) })).isError).toBe(true);
     expect(performance.now() - start).toBeLessThan(3000);
   });
 

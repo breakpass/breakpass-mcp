@@ -3,10 +3,9 @@
   "mcpServers": {
     "breakpass": {
       "type": "stdio",
-      "command": "npx",
+      "command": "node",
       "args": [
-        "-y",
-        "@breakpass/mcp@0.1.0"
+        "${PLUGIN_ROOT}/server/index.js"
       ]
     }
   }

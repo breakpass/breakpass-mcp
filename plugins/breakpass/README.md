@@ -19,7 +19,7 @@ Then ask:
 
 ## What it runs and sends
 
-It starts `@breakpass/mcp` from npm at one exact version, so you need Node.js 20 or later. The checks run on your computer and your tool definitions are never sent anywhere. Only the waitlist tool uses the network: it sends your email, your company or URL and the scope to breakpass.dev, after you say yes. There is no account, key or tracking.
+It runs one file that comes with the plugin, `server/index.js`, so nothing is downloaded when it starts. You need Node.js 20 or later. The checks run on your computer and your tool definitions are never sent anywhere. Only the waitlist tool uses the network: it sends your email, your company or URL and the scope to breakpass.dev, after you say yes. There is no account, key or tracking.
 
 A finding is something to look at, and a clean result isn't proof that a server is safe.
 

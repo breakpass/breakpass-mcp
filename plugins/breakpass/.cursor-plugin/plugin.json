@@ -16,5 +16,13 @@
     "prompt-injection",
     "tool-poisoning"
   ],
-  "logo": "assets/logo.png"
+  "logo": "assets/logo.png",
+  "mcpServers": {
+    "breakpass": {
+      "command": "node",
+      "args": [
+        "${CURSOR_PLUGIN_ROOT}/server/index.js"
+      ]
+    }
+  }
 }

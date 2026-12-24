@@ -39,7 +39,9 @@ codex mcp add breakpass -- npx -y @breakpass/mcp
 
 You need Node.js 20 or later. On Windows, if your client can't start `npx`, use `cmd` as the command and put `/c`, `npx` first in the arguments.
 
-The plugins run one exact version. The other commands run the newest one. To pin those too, which is what [check 21](https://github.com/breakpass/mcp-security-checklist-2027#21-a-package-you-installed-turns-malicious) in our checklist advises, write it out: `@breakpass/mcp@0.1.0`.
+Checking a server somebody else wrote? Use a plugin. It runs its own copy of the server, while `npx` looks in the open project first, where a hostile repo could leave a fake one.
+
+The `npx` commands run the newest version. To stay on one version, which is what [check 21](https://github.com/breakpass/mcp-security-checklist-2027#21-a-package-you-installed-turns-malicious) in our checklist advises, write it out: `@breakpass/mcp@0.1.0`.
 
 ## Try it
 

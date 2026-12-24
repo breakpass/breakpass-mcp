@@ -1,0 +1,56 @@
+{
+  "name": "@breakpass/mcp",
+  "version": "0.1.0",
+  "description": "Check your MCP server's tools for security problems, on your own machine. Includes the Breakpass 25-check MCP security checklist.",
+  "mcpName": "dev.breakpass/mcp-security-checker",
+  "license": "MIT",
+  "author": "Breakpass (https://breakpass.dev)",
+  "homepage": "https://breakpass.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/breakpass/breakpass-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/breakpass/breakpass-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "modelcontextprotocol",
+    "security",
+    "mcp-security",
+    "ai-agents",
+    "prompt-injection",
+    "tool-poisoning",
+    "pentest"
+  ],
+  "type": "module",
+  "bin": {
+    "breakpass-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "THIRD_PARTY_LICENSES"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "typecheck": "tsc",
+    "test": "bun run build && bun test",
+    "checklist": "bun scripts/update-checklist.ts",
+    "prepublishOnly": "bun run typecheck && bun run test"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@types/bun": "1.4.5",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "typescript": "7.1.2",
+    "zod": "4.6.7"
+  }
+}

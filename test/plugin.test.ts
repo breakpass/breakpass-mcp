@@ -11,6 +11,7 @@ const read = (file: string) => JSON.parse(readFileSync(join(root, file), 'utf8')
 
 describe('plugin', () => {
   test('every manifest has the package version', () => {
+    expect(['plugin.json', read('plugin.json').version]).toEqual(['plugin.json', pkg.version]);
     for (const file of ['.claude-plugin/plugin.json', '.cursor-plugin/plugin.json', 'plugin.json']) {
       expect([file, read('plugins/breakpass/' + file).version]).toEqual([file, pkg.version]);
     }

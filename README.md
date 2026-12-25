@@ -84,6 +84,9 @@ It reads definitions, not code. It looks for hidden instructions in each tool's 
 
 ## More
 
+- [Breakpass API docs](https://breakpass.dev/developers/), REST endpoints (`/api/v1/check`, `/api/v1/search`, `/api/v1/services`), sandbox and OpenAPI 3.1
+- [Breakpass MCP server](https://breakpass.dev/developers/mcp/), remote Product (`https://breakpass.dev/mcp`) and Docs (`https://breakpass.dev/docs/mcp`) Streamable HTTP servers
+- [Breakpass CLI and SDK](https://breakpass.dev/developers/cli/), local offline installation and plugin guide
 - [Free check](https://breakpass.dev/#free-check), the same check in your browser
 - [What 33,724 public MCP servers let an agent do](https://breakpass.dev/reports/mcp-tool-definitions-2026-12/), our December 2026 report
 - [breakpass.dev](https://breakpass.dev)
